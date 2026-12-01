@@ -30,7 +30,9 @@ try {
   $env:GIT_HTTP_LOW_SPEED_LIMIT = "1000"
   $env:GIT_HTTP_LOW_SPEED_TIME = "60"
   Set-Location $Repo
-  git pull --rebase
+  # --autostash: a run where only barcodes/version.json changed leaves it staged but
+  # uncommitted (see "nothing changed" below); plain --rebase then refuses to pull.
+  git pull --rebase --autostash
 
   # 1) reference prices (skips by itself when the survey day has not changed)
   dart run tools/fetch_prices.dart prices
